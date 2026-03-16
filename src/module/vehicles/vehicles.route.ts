@@ -7,8 +7,8 @@ const route = express.Router();
 
 
 route.post("/",auth("admin"),vehiclesController.addVehicles);
-route.get("/",auth("admin","customer"),vehiclesController.getVehicles);
-route.get("/:vehiclesId",auth("admin","customer"),vehiclesController.getSingleVehicles);
+route.get("/",vehiclesController.getVehicles);
+route.get("/:vehiclesId",vehiclesController.getSingleVehicles);
 route.delete("/:vehiclesId",auth("admin"),vehiclesController.deleteVehicles);
 route.put("/:vehiclesId",auth("admin"),vehiclesController.updateVehicles)
 

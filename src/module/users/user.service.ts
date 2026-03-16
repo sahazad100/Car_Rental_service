@@ -17,6 +17,11 @@ const updateUser = async(name:string,email:string,id:string)=>{
 }
 
 const deleteUser = async(id:string)=>{
+  const hasBooking = await pool.query(`SELECT * FROM bookings WHERE customer_id=$1 AND status='active'`,[id]);
+  
+  if (hasBooking.rows.length > 0) {
+      throw new Error("Cannot delete user with active bookings");
+  }
   const result =await pool.query(`DELETE FROM  users WHERE id = $1 RETURNING*`,[id]);
   return result;
 }

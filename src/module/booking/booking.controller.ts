@@ -7,9 +7,9 @@ const createBooking = async(req:Request,res:Response) =>{
     
     const result = await bookingService.createBooking(req.body);
 
-    res.status(200).json({
+    res.status(201).json({
       success:true,
-      message:"Booking create successfully",
+      message:"Booking created successfully",
       data:result
     })
     
@@ -34,7 +34,7 @@ const getBookingInfo = async(req:Request,res:Response)=>{
         data:[]
       })
     }
-    res.status(201).json({
+    res.status(200).json({
       success:true,
       message:"Your bookings retrieved successfully done",
       data: result 
@@ -54,14 +54,14 @@ const UpdateBookings = async(req:Request,res:Response)=>{
     
     const result = await bookingService.UpdateBookings(req.user,req.params.bookingId as string);
 
-    res.status(201).json({
+    res.status(200).json({
       success:true,
-      message:"booking update successfully!",
+      message:"Booking cancelled successfully",
       updateData: result
     });
 
   } catch (error:any) {
-    res.status(404).json({
+    res.status(500).json({
       success:false,
       message:error.message
     })

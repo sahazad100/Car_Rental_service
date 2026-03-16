@@ -11,9 +11,9 @@ const addVehicles = async(req:Request,res:Response)=>{
     message: "Add vehicle failed!",
   });
 }else{
-  res.status(200).json({
+  res.status(201).json({
     success:true,
-    message:"vehicles add successfully",
+    message:"Vehicle created successfully",
     data:result.rows[0]
   })
 }
@@ -28,9 +28,18 @@ const addVehicles = async(req:Request,res:Response)=>{
 const getVehicles = async(req:Request,res:Response)=>{
   try {
     const result = await vehicleService.getVehicles();
+
+    if(result.rows.length === 0){
+      res.status(200).json({
+        success:true,
+        message:"No vehicles found",
+        data:result.rows
+      })
+    }
+    
     res.status(200).json({
       success:true,
-      message:"Here all vehicles are showed!",
+      message:"Vehicles retrieved successfully",
       data:result.rows
     })
   } catch (error:any) {

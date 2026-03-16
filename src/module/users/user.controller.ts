@@ -9,7 +9,7 @@ const getUsers = async(req:Request,res:Response)=>{
       
       res.status(200).json({
         success: true,
-        message: "operation successful",
+        message: "Users retrieved successfully",
         data: result.rows
       })
   } catch (error:any) {
@@ -56,7 +56,7 @@ const updateUser = async(req:Request,res:Response)=>{
   else{
       res.status(201).json({
       success:true,
-      message:"Data update successfully",
+      message:"User updated successfully",
       new_data: result.rows[0]
     })
   }

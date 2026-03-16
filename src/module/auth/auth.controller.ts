@@ -5,9 +5,11 @@ const createUser = async(req:Request,res:Response)=>{
   
   try {
     const result = await authService.createUser(req.body);
-    res.status(200).json({
+    const {password, ...rest}  = result.rows[0];
+    res.status(201).json({
       success:true,
-      message:"data Insert successfully"
+      message:"User registered successfully",
+      data: rest
     })
   } catch (error:any) {
     res.status(500).json({
@@ -23,10 +25,17 @@ const logInUser = async(req:Request,res:Response)=>{
 
   try {
     const result = await authService.logInUser(email,password);
+    console.log(result);
+
+    const {password:_, ...user} = result.user
     
     res.status(200).json({
       success:true,
-      message:"LogIn successful"
+      message:"Login successful",
+      data: {
+        Token:result.token,
+        User:user
+      }
     })
   } catch (error:any) {
     res.status(404).json({
