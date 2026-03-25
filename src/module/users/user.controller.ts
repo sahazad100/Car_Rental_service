@@ -6,11 +6,14 @@ import { userService } from "./user.service";
 const getUsers = async(req:Request,res:Response)=>{
   try {
       const result = await userService.getUsers();
+      const resutl1 = result.rows.map(({password,created_at,...rest})=>{
+        return rest;
+      })
       
       res.status(200).json({
         success: true,
         message: "Users retrieved successfully",
-        data: result.rows
+        data: resutl1
       })
   } catch (error:any) {
     res.status(500).json({
@@ -74,11 +77,15 @@ const deleteUser = async(req:Request,res:Response)=>{
   try {
     const result = await userService.deleteUser(req.params.userId as string);
 
+    
+
     if(result.rowCount === 0){
       return res.status(402).json({
         message:"User not find"
       })
     }
+
+    
 
     res.status(200).json({
       success:true,

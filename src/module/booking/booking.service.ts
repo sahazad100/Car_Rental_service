@@ -19,6 +19,7 @@ const createBooking = async(payload:Record<string,any>)=>{
 
   const startDate = new Date(rent_start_date);
   const endDate = new Date(rent_end_date);
+  
 
   const diffTime = Math.abs(endDate.getTime() - startDate.getTime()) ;
   const duration = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
@@ -31,15 +32,21 @@ const createBooking = async(payload:Record<string,any>)=>{
   const updateVehicles =  await pool.query(`UPDATE vehicles SET availability_status = $1 WHERE id = $2`,["booked",vehicle_id]);
 
   // console.log("hello")
-  
+  const formatDate = (date: Date) => {
+  return new Date(date).toISOString().split("T")[0];
+};
+
+const { rent_start_date:s_date, rent_end_date:e_date, ...rest } = result.rows[0];
 
 
   const responseData = {
-    ...result.rows[0],
-    vehicle:{
-      vehicle_name:vehicle.rows[0].vehicle_name,
-      daily_rent_price: Number(vehicle.rows[0].daily_rent_price)
-    }
+  ...rest,
+  rent_start_date: formatDate(s_date),
+  rent_end_date: formatDate(e_date),
+  vehicle: {
+    vehicle_name: vehicle.rows[0].vehicle_name,
+    daily_rent_price: Number(vehicle.rows[0].daily_rent_price)
+  }
   }
 
   return responseData;

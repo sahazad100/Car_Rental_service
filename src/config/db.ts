@@ -25,8 +25,8 @@ export const initDB = async()=>{
       type VARCHAR(100) NOT NULL CHECK (type IN ('car','bike','van','SUV')),
       registration_number VARCHAR(50) NOT NULL UNIQUE,
       daily_rent_price NUMERIC(10,2) NOT NULL CHECK (daily_rent_price > 0),
-      availability_status VARCHAR(100) CHECK (availability_status IN ('available','booked')),
-      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      availability_status VARCHAR(100) CHECK (availability_status IN ('available','booked'))
+      
       )
       `);
 
